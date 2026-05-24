@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atelier AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#app" aria-label="Atelier AI">
+        <span class="brand-mark">A</span>
+        <span>Atelier AI</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#app">体验</a>
+        <a href="#pricing">套餐</a>
+        <a href="#orders">作品</a>
+      </nav>
+      <a class="primary-link" href="#app">免费试用</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Atelier AI / 商品视觉工作室</p>
+          <h1 id="hero-title">把商品图整理成一套高级发布素材</h1>
+          <p class="hero-subtitle">
+            为服装商家生成主图、模特上身图、细节图与搭配组合图。画面统一、干净，适合电商与社媒发布。
+          </p>
+          <div class="proof-row" aria-label="服务亮点">
+            <span>3 张免费预览</span>
+            <span>无需信用卡</span>
+            <span>可用于商业发布</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#app">上传图片试试</a>
+            <a class="button button-light" href="#pricing">查看套餐</a>
+          </div>
+        </div>
+
+        <div class="hero-board" aria-label="视觉生成示例">
+          <article class="sample-card sample-main">
+            <span>MODEL LOOK</span>
+            <div class="silhouette"></div>
+          </article>
+          <article class="sample-card">
+            <span>PRODUCT</span>
+            <div class="product-line"></div>
+          </article>
+          <article class="sample-card sample-dark">
+            <span>LOOKBOOK</span>
+            <p>Product page in one upload</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="steps" aria-label="使用流程">
+        <article>
+          <span>01</span>
+          <h3>上传商品图</h3>
+          <p>平铺、挂拍、模特图都可以，清晰正面图效果更好。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>选择风格和尺寸</h3>
+          <p>选择模特类型、拍摄场景和发布渠道比例。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>下载发布素材</h3>
+          <p>生成商品页、社媒和直播预告可用的视觉组合。</p>
+        </article>
+      </section>
+
+      <section id="app" class="workspace" aria-labelledby="workspace-title">
+        <div class="section-heading">
+          <p class="eyebrow">Studio</p>
+          <h2 id="workspace-title">上传商品图，选择要生成的素材</h2>
+          <p>先用默认高级风格生成预览，需要更细的模特、场景和人群设置时再展开调整。</p>
+        </div>
+
+        <div class="tool-grid">
+          <form id="style-form" class="input-panel">
+            <div class="trial-strip">
+              <span>免费体验额度</span>
+              <strong id="trial-count">3 次</strong>
+            </div>
+
+            <label class="upload-zone" for="photo">
+              <input id="photo" name="photo" type="file" accept="image/*" />
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12m0-12 4 4m-4-4-4 4M5 15v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3" /></svg>
+              </span>
+              <span class="upload-title">上传商品图片</span>
+              <span class="upload-help">支持平铺图、挂拍图、模特图</span>
+            </label>
+
+            <div id="preview-wrap" class="preview-wrap" hidden>
+              <img id="preview" alt="上传的商品预览" />
+              <button class="icon-button" id="remove-photo" type="button" aria-label="移除图片" title="移除图片">
+                <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
+              </button>
+            </div>
+
+            <fieldset>
+              <legend>想生成什么</legend>
+              <div class="asset-options">
+                <label><input type="checkbox" name="assets" value="商品主图" checked />商品主图</label>
+                <label><input type="checkbox" name="assets" value="细节图" checked />细节图</label>
+                <label><input type="checkbox" name="assets" value="模特上身图" checked />模特上身图</label>
+                <label><input type="checkbox" name="assets" value="外模上身图" checked />外模上身图</label>
+                <label><input type="checkbox" name="assets" value="搭配组合图" checked />搭配组合图</label>
+              </div>
+            </fieldset>
+
+            <label>
+              用在哪里
+              <select id="channel" name="channel">
+                <option>电商详情页 4:5</option>
+                <option>小红书封面 3:4</option>
+                <option>朋友圈海报 1:1</option>
+                <option>直播预告 9:16</option>
+              </select>
+            </label>
+
+            <details class="advanced-panel">
+              <summary>更多设置</summary>
+
+              <div class="field-row">
+                <label>
+                  商品品类
+                  <select id="category" name="category">
+                    <option>皮衣 / 皮夹克</option>
+                    <option>大衣 / 风衣</option>
+                    <option>连衣裙</option>
+                    <option>针织 / 毛衣</option>
+                    <option>鞋包配饰</option>
+                    <option>其他服装商品</option>
+                  </select>
+                </label>
+                <label>
+                  视觉调性
+                  <select id="occasion" name="occasion">
+                    <option>高级极简</option>
+                    <option>轻奢通勤</option>
+                    <option>小红书种草</option>
+                    <option>直播带货</option>
+                    <option>电商详情页</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-row">
+                <label>
+                  模特类型
+                  <select id="model-type" name="modelType">
+                    <option>亚洲模特</option>
+                    <option>欧美外模</option>
+                    <option>多模特组合</option>
+                    <option>只生成商品图</option>
+                  </select>
+                </label>
+                <label>
+                  目标人群
+                  <input id="customer" name="customer" type="text" value="25-40 岁，重视质感、显瘦和高级感的女装消费者" />
+                </label>
+              </div>
+
+              <fieldset>
+                <legend>拍摄场景</legend>
+                <div class="segmented">
+                  <label><input type="radio" name="scene" value="极简影棚" checked />极简影棚</label>
+                  <label><input type="radio" name="scene" value="城市街拍" />城市街拍</label>
+                  <label><input type="radio" name="scene" value="生活方式" />生活方式</label>
+                  <label><input type="radio" name="scene" value="纯色背景" />纯色背景</label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>视觉风格</legend>
+                <div class="segmented">
+                  <label><input type="radio" name="style" value="奢华极简" checked />奢华极简</label>
+                  <label><input type="radio" name="style" value="老钱风" />老钱风</label>
+                  <label><input type="radio" name="style" value="高级通勤" />高级通勤</label>
+                  <label><input type="radio" name="style" value="冷感街拍" />冷感街拍</label>
+                </div>
+              </fieldset>
+
+              <label>
+                商品卖点
+                <textarea id="features" name="features" rows="3">版型利落、皮质有光泽、显瘦、适合秋冬叠穿</textarea>
+              </label>
+            </details>
+
+            <div class="control-row">
+              <label class="switch">
+                <input id="paid-lead" type="checkbox" checked />
+                <span></span>
+                附带发布文案
+              </label>
+              <button class="button button-dark" id="generate-button" type="submit">
+                <svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.5L20 10l-5 3.5L16 20l-4-3.5L8 20l1-6.5L4 10l6.1-1.5L12 3Z" /></svg>
+                生成预览图
+              </button>
+            </div>
+          </form>
+
+          <aside class="result-panel" aria-live="polite">
+            <div class="result-head">
+              <div>
+                <p class="eyebrow">Preview Output</p>
+                <h3 id="result-title">等待生成预览</h3>
+              </div>
+              <button class="icon-button" id="copy-result" type="button" aria-label="复制文案" title="复制文案">
+                <svg viewBox="0 0 24 24"><path d="M8 8h11v13H8zM5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1" /></svg>
+              </button>
+            </div>
+
+            <div id="empty-state" class="empty-state">
+              <p>生成后可预览图片组合、发布文案和下载素材。</p>
+              <ul class="empty-checks">
+                <li>统一背景和色调</li>
+                <li>支持不同发布比例</li>
+                <li>高清图可人工精修</li>
+              </ul>
+            </div>
+
+            <div id="results" class="results" hidden>
+              <div id="image-gallery" class="image-gallery"></div>
+              <article class="copy-card">
+                <h4>发布文案</h4>
+                <p id="copywriting"></p>
+              </article>
+              <div class="download-row">
+                <button class="button button-light" id="download-result" type="button">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" /></svg>
+                  导出文案
+                </button>
+                <a class="button button-dark" href="#contact">获取高清图</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing" aria-labelledby="pricing-title">
+        <div class="section-heading">
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">先体验，再按需要升级</h2>
+        </div>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>免费试用</h3>
+            <p class="price">3 次</p>
+            <p>低清预览，无需信用卡，适合先判断效果。</p>
+          </article>
+          <article class="price-card featured">
+            <h3>单品图包</h3>
+            <p class="price">¥19-39</p>
+            <p>3-5 张高清图，无水印，可用于商品页和社媒发布。</p>
+          </article>
+          <article class="price-card">
+            <h3>商家月包</h3>
+            <p class="price">¥199+</p>
+            <p>适合上新频繁的小店、直播间和电商团队。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="orders" class="orders" aria-labelledby="orders-title">
+        <div class="section-heading">
+          <p class="eyebrow">Gallery</p>
+          <h2 id="orders-title">最近生成</h2>
+        </div>
+        <div class="orders-panel">
+          <div class="orders-actions">
+            <p>你的生成记录会保存在本机浏览器，方便继续查看和对比。</p>
+            <button class="button button-light" id="clear-orders" type="button">清空</button>
+          </div>
+          <div id="order-list" class="order-list"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">需要高清图或批量生成？</h2>
+          <p>发送商品图和想要的风格，我们会为你确认图片数量、尺寸和交付时间。</p>
+        </div>
+        <div class="contact-box">
+          <span class="qr-placeholder">QR</span>
+          <div>
+            <strong>微信客服</strong>
+            <p>AtelierAI</p>
+            <small>咨询高清图包与批量生成服务。</small>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Atelier AI</span>
+      <span>AI fashion image studio for modern commerce.</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
